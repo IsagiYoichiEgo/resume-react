@@ -1,85 +1,87 @@
-import { useRef, useState } from 'react';
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useScrollProgress } from '../lib/useScrollProgress';
+import { Studio } from './Studio';
 import './about.css';
+import './night.css';
 
-const cards = [
-  { tone: 'mint', label: 'Учусь', title: '2 курс, программная инженерия', text: 'Кыргызско-Германский институт прикладной информатики (INAI), Бишкек.' },
-  { tone: 'peach', label: 'Стек', title: 'От интерфейса до базы данных', chips: ['React', 'TypeScript', 'Java', 'Spring Boot', 'PostgreSQL', 'HTML и CSS'] },
-  { tone: 'lilac', label: 'Говорю на', title: 'Пяти языках', chips: ['Узбекский', 'Кыргызский', 'Русский', 'Английский', 'Немецкий A2'] },
-  { tone: 'cream', label: 'Сейчас', title: 'Сайты для малого бизнеса', text: 'Делаю сайты-визитки и лендинги для небольших компаний и личных брендов в Бишкеке.' },
-  { tone: 'night', label: 'Цель', title: 'Свой стартап', text: 'Ai Huda уже в работе: приложение для чтения Корана для пользователей из СНГ.' },
-  { tone: 'mint', label: 'Вне кода', title: 'YouTube и футбол', text: 'Снимаю видео для своего канала и играю в футбол.' },
-] as const;
+const facts = [
+  ['Из Бишкека', 'Изучаю программную инженерию в Кыргызско-Германском институте прикладной информатики.'],
+  ['Мой инструмент', 'Пишу интерфейсы на React и TypeScript. Для серверной части использую Java, Spring Boot и PostgreSQL.'],
+  ['На одном языке', 'Говорю на кыргызском, узбекском, русском и английском. Сейчас учу немецкий.'],
+  ['Личный проект', 'Разрабатываю AI Huda. В нём можно читать Коран и слушать суры в исполнении разных чтецов.'],
+  ['После работы', 'Снимаю видео для своего канала на YouTube. Когда хочется отойти от экрана, иду играть в футбол.'],
+];
 
-// A deck of cards: click, press Enter or throw the top card to see the next one.
 export function About() {
-  const [order, setOrder] = useState(() => cards.map((_, index) => index));
-  const [leaving, setLeaving] = useState<number | null>(null);
-  const drag = useRef<{ x: number; y: number; id: number } | null>(null);
-  const top = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLElement>(null);
+  useScrollProgress(root,'pass');
+  const [index,setIndex] = useState(0);
+  const [rain,setRain] = useState(false);
+  const [visible,setVisible] = useState(false);
+  const [reduced,setReduced] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const start = useRef<[number,number] | null>(null);
+  useEffect(() => {
+    const media = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setReduced(media.matches);
+    media.addEventListener('change',sync);
+    let inView = false;
+    const toggle = () => setVisible(inView && !document.hidden);
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting && entry.intersectionRatio >= .39;
+      toggle();
+    },{threshold:[0,.4]});
+    observer.observe(root.current!);
+    document.addEventListener('visibilitychange',toggle);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener('visibilitychange',toggle);
+      media.removeEventListener('change',sync);
+    };
+  },[]);
+  const playing = visible && !reduced;
+  useEffect(() => {
+    if(!playing) {setRain(false);return}
+    let timer = 0;
+    function weather(next: boolean) {
+      setRain(next);
+      timer = window.setTimeout(()=>weather(!next),next?7600:11000);
+    }
+    timer = window.setTimeout(()=>weather(true),3600);
+    return () => window.clearTimeout(timer);
+  },[playing]);
+  useEffect(() => {
+    if(!playing) return;
+    const timer = window.setTimeout(()=>setIndex(n=>(n+1)%facts.length),index===0?5200:7400);
+    return () => window.clearTimeout(timer);
+  },[playing,index]);
 
-  function next(direction = 1) {
-    if (leaving !== null) return;
-    const current = order[0];
-    setLeaving(current);
-    top.current?.style.setProperty('--throw', String(direction));
-    setTimeout(() => { setOrder(list => [...list.slice(1), list[0]]); setLeaving(null); }, 380);
-  }
-
-  function onDown(event: ReactPointerEvent<HTMLDivElement>) {
-    drag.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
-    event.currentTarget.setPointerCapture(event.pointerId);
-  }
-  function onMove(event: ReactPointerEvent<HTMLDivElement>) {
-    if (!drag.current) return;
-    const dx = event.clientX - drag.current.x, dy = event.clientY - drag.current.y;
-    event.currentTarget.style.setProperty('--dx', dx + 'px');
-    event.currentTarget.style.setProperty('--dy', dy * .4 + 'px');
-    event.currentTarget.style.setProperty('--drot', dx * .05 + 'deg');
-    event.currentTarget.classList.add('is-dragging');
-  }
-  function onUp(event: ReactPointerEvent<HTMLDivElement>) {
-    if (!drag.current) return;
-    const dx = event.clientX - drag.current.x;
-    drag.current = null;
-    const element = event.currentTarget;
-    element.classList.remove('is-dragging');
-    element.style.removeProperty('--dx'); element.style.removeProperty('--dy'); element.style.removeProperty('--drot');
-    if (Math.abs(dx) > 70) next(Math.sign(dx));
-    else if (Math.abs(dx) < 6) next(1);
-  }
-
-  return <section id="about" className="about-section container" aria-labelledby="about-title">
-    <div className="about-intro" data-reveal>
-      <div className="about-title"><span className="about-spark" aria-hidden="true">✳</span><h2 id="about-title">Обо мне</h2></div>
-      <p className="about-lead">Я Аброрбек, учусь в <span>INAI</span> в Бишкеке. Делаю личные и учебные проекты, использую AI в работе.</p>
-      <p className="about-note">Открыт к небольшим платным заказам: сайтам и веб-интерфейсам.</p>
-      <div className="deck-controls">
-        <button type="button" className="deck-next" onClick={() => next(1)} data-magnetic>Следующая карточка <span aria-hidden="true">↻</span></button>
-        <span className="deck-count" aria-live="polite">{order[0] + 1} / {cards.length}</span>
+  return <section id="about" ref={root} className={'studio'+(rain?' rainy':'')+(playing?' awake':'')} aria-labelledby="about-title">
+    <Studio/>
+    <div className="container bio-page">
+      <div className="bio" data-reveal>
+        <h2 id="about-title">Обо мне<em>.</em></h2>
+        <p className="bio-lead">Я Аброрбек Алимжанов. В сети меня знают как <b>alimbro.</b></p>
+        <p>Живу в Бишкеке, пишу код и проектирую интерфейсы. Люблю находить короткий путь там, где люди каждый день повторяют одни и те же действия.</p>
+        <div className="facts" onTouchStart={e => {const t=e.touches[0];start.current=[t.clientX,t.clientY]}}
+          onTouchCancel={()=>{start.current=null}}
+          onTouchEnd={e => {
+            if(!start.current || reduced)return;
+            const [x,y] = start.current, end=e.changedTouches[0];
+            start.current=null;
+            const dx=x-end.clientX;
+            if(Math.abs(dx)>54 && Math.abs(dx)>Math.abs(y-end.clientY)*1.6)
+              setIndex(i=>(i+facts.length+Math.sign(dx))%facts.length);
+          }}>
+          <div className="fact-track" aria-hidden="true">
+            {playing && <i key={index} style={{animationDuration:index===0?'5.2s':'7.4s'}}/>}
+          </div>
+          {facts.map(([title,body],i)=>
+            <div key={title} className="bio-fact" hidden={!reduced&&i!==index}>
+              <div className="fact-line"><h3>{title}</h3></div>
+              <p>{body}</p>
+            </div>)}
+        </div>
       </div>
-    </div>
-    <div className="deck" data-reveal data-reveal-delay="1" data-cursor="Листать">
-      {[...order].reverse().map((cardIndex) => {
-        const card = cards[cardIndex];
-        const depth = order.indexOf(cardIndex);
-        const isTop = depth === 0;
-        return <div key={cardIndex} ref={isTop ? top : undefined}
-          className={'deck-card tone-' + card.tone + (leaving === cardIndex ? ' is-leaving' : '')}
-          style={{ '--depth': depth, '--tilt': ((cardIndex % 3) - 1) * 2.4 + 'deg' } as CSSProperties}
-          aria-hidden={!isTop}
-          tabIndex={isTop ? 0 : -1}
-          role={isTop ? 'button' : undefined}
-          aria-label={isTop ? card.label + ': ' + card.title + '. Нажмите, чтобы показать следующую карточку' : undefined}
-          onKeyDown={isTop ? event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); next(1); } } : undefined}
-          onPointerDown={isTop ? onDown : undefined} onPointerMove={isTop ? onMove : undefined} onPointerUp={isTop ? onUp : undefined} onPointerCancel={isTop ? onUp : undefined}>
-          <span className="card-label">{card.label}</span>
-          <h3>{card.title}</h3>
-          {'text' in card && <p>{card.text}</p>}
-          {'chips' in card && <ul>{card.chips.map(chip => <li key={chip}>{chip}</li>)}</ul>}
-          <span className="card-corner" aria-hidden="true">{String(cardIndex + 1).padStart(2, '0')}</span>
-        </div>;
-      })}
     </div>
   </section>;
 }

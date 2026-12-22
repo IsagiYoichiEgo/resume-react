@@ -1,105 +1,84 @@
-.mascot{position:fixed;z-index:35;left:0;bottom:calc(var(--pet-bottom,9px) + env(safe-area-inset-bottom));width:122px;height:140px;transform:translate3d(var(--pet-x,18px),0,0);pointer-events:none;isolation:isolate}
-.pet-button{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.cat-svg{position:absolute;inset:0;z-index:2;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 14px #0006)}
-.cat-svg g{transform-box:fill-box}
-.cat-shadow{position:absolute;bottom:1%;left:20%;width:60%;height:8%;background:#0509127a;filter:blur(6px);border-radius:50%;z-index:1;animation:cat-shadow 4.2s ease-in-out infinite}
-/* idle: breathing, tail sway, ear twitch, blink */
-.cat-body{transform-origin:50% 100%;animation:cat-breathe 4.2s ease-in-out infinite}
-.cat-head{transform-origin:50% 90%;transform:translate(calc(var(--look-x,0)*2.5px),calc(var(--look-y,0)*1.5px)) rotate(calc(var(--look-x,0)*5deg));transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.cat-head>*{animation:cat-head-bob 4.2s ease-in-out infinite}
-.cat-tail{transform-origin:0% 100%;animation:cat-tail 3.2s ease-in-out infinite}
-.cat-ear-left{transform-origin:70% 90%;animation:cat-ear 7s ease-in-out infinite}
-.cat-ear-right{transform-origin:30% 90%;animation:cat-ear 9s 2.4s ease-in-out infinite}
-.cat-eye-open{transform-origin:50% 55%;animation:cat-blink 5.5s infinite}
-.cat-pupils{transform:translate(calc(var(--look-x,0)*3.4px),calc(var(--look-y,0)*2.6px));transition:transform .25s ease-out}
-.cat-eye-happy{opacity:0}
-.cat-hearts{opacity:0;transform-origin:50% 100%}
-/* walking while the page scrolls */
-.mascot.is-walking .pet-button{animation:cat-hop .36s ease-in-out infinite}
-.mascot.is-walking .cat-paw-left{animation:cat-step .36s ease-in-out infinite}
-.mascot.is-walking .cat-paw-right{animation:cat-step .36s .18s ease-in-out infinite}
-.mascot.is-walking .cat-tail{animation-duration:.72s}
-.mascot[data-direction="left"] .cat-tail{animation-direction:reverse}
-/* happy after a pat */
-.mascot.is-happy .pet-button{animation:cat-happy .58s cubic-bezier(.2,.8,.2,1)}
-.cat-scope.is-happy .cat-eye-open{opacity:0;animation:none}
-.cat-scope.is-happy .cat-eye-happy{opacity:1}
-.cat-scope.is-happy .cat-hearts{animation:cat-hearts .9s ease-out}
-.cat-scope.is-happy .cat-blush{opacity:.8}
-.pet-button:hover .cat-ear-left{animation:cat-ear-quick .5s ease-in-out}
-.pet-button:hover .cat-ear-right{animation:cat-ear-quick .5s .1s ease-in-out}
-.pet-hide{position:absolute;right:-5px;top:12px;z-index:4;width:30px;height:30px;display:grid;place-items:center;border:1px solid #aab4c74d;border-radius:50%;background:#121c31e8;color:#f6f3ec;font:20px/1 "Golos Text",sans-serif;cursor:pointer;pointer-events:auto;opacity:.7}
-.pet-hide:hover{opacity:1;background:#26354d}
-.pet-bubble{position:absolute;left:var(--bubble-x,0px);bottom:calc(100% + 5px);display:flex;align-items:center;gap:10px;width:min(220px,calc(100vw - 32px));padding:13px 10px 13px 16px;border:1px solid #fff8;border-radius:18px 18px 18px 6px;box-shadow:0 12px 36px #0004;background:#f6f3ec;color:#152033;font:500 13px/1.45 "Golos Text",sans-serif;pointer-events:auto}
-.pet-bubble::after{content:"";position:absolute;left:clamp(18px,calc(55px - var(--bubble-x,0px)),196px);bottom:-6px;width:11px;height:11px;background:#f6f3ec;transform:rotate(45deg)}
-.pet-bubble button{flex-shrink:0;align-self:flex-start;display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:#1520330d;color:#152033;font:22px/1 sans-serif;cursor:pointer}
-.pet-restore{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:35;display:grid;place-items:center;width:48px;height:48px;border:1px solid #7de6d159;border-radius:50%;background:#121c31ed;box-shadow:0 6px 20px #0003;font-size:23px;cursor:pointer}
-.pet-button:focus-visible,.pet-hide:focus-visible,.pet-bubble button:focus-visible,.pet-restore:focus-visible{outline:3px solid #7de6d1;outline-offset:4px;border-radius:16px}
-body:has(dialog[open]) .mascot,body:has(dialog[open]) .pet-restore{visibility:hidden}
-@keyframes cat-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.975)}}
-@keyframes cat-head-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.4px)}}
-@keyframes cat-shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(1.05)}}
-@keyframes cat-tail{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(10deg)}}
-@keyframes cat-ear{0%,90%,100%{transform:rotate(0)}93%{transform:rotate(-12deg)}96%{transform:rotate(4deg)}}
-@keyframes cat-ear-quick{0%,100%{transform:rotate(0)}40%{transform:rotate(-14deg)}75%{transform:rotate(5deg)}}
-@keyframes cat-blink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.08)}}
-@keyframes cat-hop{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-5px) rotate(-2deg)}75%{transform:translateY(-5px) rotate(2deg)}}
-@keyframes cat-step{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-@keyframes cat-hearts{0%{opacity:0;transform:translateY(8px) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translateY(-22px) scale(1.15)}}
-@keyframes cat-happy{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-15px) rotate(-6deg)}68%{transform:translateY(-5px) rotate(4deg)}}
-@media(max-width:599px){.mascot{width:94px;height:105px}.pet-hide{top:0;width:30px;height:30px}.pet-bubble{font-size:12px;padding:11px 8px 11px 13px}}
-@media(prefers-reduced-motion:reduce){.mascot *{animation:none!important;transition:none!important}}
-@media print{.mascot,.pet-restore{display:none!important}}
+/* Only the thread travels across the viewport. Its spider lives inside the page gutter. */
+.mascot {
+  --span: clamp(20px, calc(var(--gutter) - 6px), 46px);
+  --thread-progress: 0;
+  position: fixed;
+  z-index: 35;
+  pointer-events: none;
+  user-select: none;
+  top: clamp(98px, 9vw, 132px);
+  right: calc((var(--gutter) - var(--span)) / 2);
+  bottom: calc(var(--span) + max(22px, env(safe-area-inset-bottom)));
+  width: var(--span);
+  animation: thread-arrival .85s .55s both cubic-bezier(.2,.8,.4,1.2);
+}
+.mascot-strand {
+  position: absolute;
+  inset: 0;
+  transform: translate3d(0, calc((var(--thread-progress) - 1) * 100%), 0);
+}
+.mascot-strand::before {
+  content: '';
+  position: absolute;
+  inset: -130px 0 -2px;
+  margin: auto;
+  width: 1px;
+  background: linear-gradient(to top, #ffe3e1, #ff4557aa 28px, #ffffff41 95px, #ffffff1c 180px);
+}
+.mascot-rider {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  transform-origin: center top;
+  filter: drop-shadow(0 2px 3px #070610a8);
+  transition: transform .4s cubic-bezier(.25,1.5,.65,1);
+}
+.mascot[data-travel="down"] .mascot-rider { transform: rotate(5deg) scaleY(.96); }
+.mascot[data-travel="up"] .mascot-rider { transform: rotate(-6deg) scaleY(1.06); }
+.mascot[data-travel] .mini-leg { animation-duration: .45s; }
+.mascot[data-travel="up"] .mini-eyes { translate: 0 -2.8px; }
+.mascot[data-travel="down"] .mini-eyes { translate: 0 2.8px; }
+.mini-spider {
+  width: 100%;
+  overflow: visible;
+  transform-origin: center top;
+  animation: mini-bob 5.5s ease-in-out infinite;
+}
+.mini-eyes {
+  transform-origin: 50px 54px;
+  animation: mini-blink 6s ease-in-out infinite;
+  transition: translate .24s;
+}
+.mini-leg {
+  transform-origin: 34px 44px;
+  animation: mini-bend 3.8s ease-in-out infinite alternate;
+}
+.mini-leg:nth-child(even) { animation-direction: alternate-reverse; }
+.mini-leg:nth-child(n+3) { animation-delay: -.2s; }
+@keyframes mini-bob {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+@keyframes mini-blink {
+  0%, 94%, 98%, 100% { transform: scaleY(1); }
+  96% { transform: scaleY(.11); }
+}
+@keyframes mini-bend {
+  from { transform: rotate(-4deg); }
+  to { transform: rotate(4deg); }
+}
+@keyframes thread-arrival {
+  from { transform: translateY(-115px); opacity: 0; }
+  to { transform: translateY(0); }
+}
+body:has(dialog[open], .navigation.is-open) .mascot { visibility: hidden; }
+@media (max-width: 760px) {
+  .mascot { top: 86px; }
+}
+@media print, (prefers-reduced-motion: reduce), (max-height: 260px) {
+  .mascot { display: none; }
+  .mini-spider, .mini-spider * { animation: none !important; }
+}
 
-.pet-bubble{visibility:hidden}
-.mascot[data-bubble-clear="true"] .pet-bubble{visibility:visible}
-
-/* ---------- scenes: the cat picks up a prop per section ---------- */
-.cat-prop{opacity:0;transform:scale(.4) translateY(10px);transform-origin:50% 100%;transition:opacity .35s ease,transform .5s cubic-bezier(.3,1.5,.5,1)}
-.cat-scope[data-scene="glass"] .cat-prop-glass,
-.cat-scope[data-scene="ball"] .cat-prop-ball,
-.cat-scope[data-scene="laptop"] .cat-prop-laptop,
-.cat-scope[data-scene="wave"] .cat-prop-wave{opacity:1;transform:none}
-.cat-scope[data-scene="glass"] .cat-prop-glass{animation:cat-glass 3.6s ease-in-out infinite}
-@keyframes cat-glass{0%,100%{transform:translate(0,0) rotate(0)}30%{transform:translate(-5px,2px) rotate(-6deg)}65%{transform:translate(3px,-2px) rotate(4deg)}}
-.cat-scope[data-scene="ball"] .cat-ball{transform-origin:50% 50%;animation:cat-ball 2.4s cubic-bezier(.45,0,.3,1) infinite}
-@keyframes cat-ball{0%,100%{transform:translateX(0) rotate(0)}50%{transform:translateX(-10px) rotate(-200deg)}}
-.cat-scope[data-scene="ball"] .cat-paw-right{animation:cat-kick 2.4s ease-in-out infinite}
-@keyframes cat-kick{0%,40%,100%{transform:none}50%{transform:translate(4px,-3px) rotate(-12deg)}}
-.cat-type{transform-origin:50% 50%}
-.cat-scope[data-scene="laptop"] .cat-type-l{animation:cat-typing .34s ease-in-out infinite alternate}
-.cat-scope[data-scene="laptop"] .cat-type-r{animation:cat-typing .34s .17s ease-in-out infinite alternate}
-@keyframes cat-typing{to{transform:translateY(-3px)}}
-.cat-scope[data-scene="laptop"] .cat-code{animation:cat-code 1.6s steps(4) infinite}
-@keyframes cat-code{0%{stroke-dasharray:0 40}100%{stroke-dasharray:40 0}}
-.cat-scope[data-scene="laptop"] .cat-paw,.cat-scope[data-scene="wave"] .cat-paw-right{opacity:0}
-.cat-scope[data-scene="laptop"] .cat-head{transform:translate(0,3px) rotate(0)}
-.cat-scope[data-scene="laptop"] .cat-pupils{transform:translate(0,2.6px)}
-.cat-wave-arm,.cat-wave-hand{transform-origin:0% 100%}
-.cat-scope[data-scene="wave"] .cat-prop-wave{transform-origin:0% 100%;animation:cat-wave 1.3s ease-in-out infinite}
-@keyframes cat-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(10deg)}}
-
-/* ---------- sleeping ---------- */
-.cat-eye-sleep,.cat-zzz{opacity:0;transition:opacity .4s}
-.cat-scope.is-sleeping .cat-eye-open{opacity:0;animation:none}
-.cat-scope.is-sleeping .cat-eye-sleep{opacity:1}
-.cat-scope.is-sleeping .cat-zzz{opacity:1}
-.cat-scope.is-sleeping .cat-zzz text{animation:cat-z 2.6s ease-in-out infinite}
-.cat-scope.is-sleeping .cat-zzz text:nth-child(2){animation-delay:.4s}.cat-scope.is-sleeping .cat-zzz text:nth-child(3){animation-delay:.8s}
-@keyframes cat-z{0%{opacity:0;transform:translateY(6px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
-.cat-scope.is-sleeping .cat-body{animation-duration:6.5s}
-.cat-scope.is-sleeping .cat-prop{opacity:0;transform:scale(.4)}
-
-/* ---------- backflip ---------- */
-.mascot.is-flipping .pet-button{animation:cat-flip .85s cubic-bezier(.3,.7,.3,1)}
-@keyframes cat-flip{0%{transform:none}20%{transform:translateY(6px) scaleY(.86)}55%{transform:translateY(-90px) rotate(-200deg)}85%{transform:translateY(-6px) rotate(-360deg)}100%{transform:rotate(-360deg)}}
-.cat-burst{position:absolute;left:50%;top:30%;z-index:3;font-size:20px;color:var(--mint);pointer-events:none;animation:cat-burst 1s cubic-bezier(.2,.7,.3,1) forwards}
-@keyframes cat-burst{0%{opacity:0;transform:translate(-50%,0) scale(.4)}20%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--bx)),var(--by)) scale(1.1) rotate(30deg)}}
-
-/* ---------- paw prints ---------- */
-.paw-layer{position:fixed;inset:0;z-index:34;pointer-events:none;overflow:hidden}
-.paw-print{position:absolute;width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237DE6D1'%3E%3Cellipse cx='12' cy='16' rx='5.5' ry='4.5'/%3E%3Ccircle cx='5.5' cy='10' r='2.3'/%3E%3Ccircle cx='9.5' cy='6' r='2.3'/%3E%3Ccircle cx='14.5' cy='6' r='2.3'/%3E%3Ccircle cx='18.5' cy='10' r='2.3'/%3E%3C/svg%3E");opacity:.55;animation:paw-fade 1.4s ease-out forwards}
-@keyframes paw-fade{0%{opacity:.6;transform:scale(.6)}20%{transform:scale(1)}100%{opacity:0}}
-.paw-print.is-rain{width:22px;height:22px;opacity:0;animation:paw-rain 2.2s var(--fall-delay,0ms) cubic-bezier(.4,0,.6,1) forwards}
-@keyframes paw-rain{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.8}100%{opacity:0;transform:translateY(105vh) rotate(var(--fall-turn))}}
-@media(prefers-reduced-motion:reduce){.cat-prop{transition:none}.mascot .cat-prop,.mascot .cat-ball,.mascot .cat-type,.mascot .cat-code,.mascot .cat-zzz text{animation:none!important}.paw-layer{display:none}}
+.mascot-strand{transition:opacity .42s ease}
+.portfolio:has(.studio.awake) .mascot-strand{opacity:0}

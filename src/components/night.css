@@ -1,0 +1,41 @@
+.studio .bio{font-size:clamp(16px,1.26vw,22px);letter-spacing:-.012em;color:#c9cad5}
+.studio .bio h2{rotate:none;text-shadow:none}
+.studio .bio .bio-lead{font-weight:590;line-height:1.25;font-size:clamp(24px,2.26vw,43px)}
+.studio .bio-lead b{color:white}
+.facts{border:0;padding:0}
+.fact-track{position:relative;height:1px;background:linear-gradient(to right,#ffffff42,transparent);margin:2.2em 0 1.4em}
+.fact-track i{display:block;position:absolute;inset:0;background:linear-gradient(to right,#f41e3f, #f86464);animation:story linear forwards;transform-origin:left}
+.fact-track i:after{content:'';position:absolute;top:-2px;right:0;width:5px;height:5px;box-shadow:0 0 13px 2px var(--red);background:#fff;border-radius:100%}
+@keyframes story{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.bio-fact:not([hidden]){animation:fact-enter .6s var(--ease) both}
+.studio .fact-line h3{font:700 clamp(18px,1.43vw,26px)/1.25 var(--display);letter-spacing:-.035em}
+.studio-set img{transition:filter 2.3s ease}
+.rainy .studio-set img{filter:hue-rotate(-132deg) saturate(.81) brightness(.76)}
+.studio-rain{opacity:0;transition:opacity 1.4s}
+.rainy .studio-rain{opacity:.8}
+.rainy .night-trail{visibility:hidden}
+.studio-rain path{stroke:#a6dfef;stroke-width:1.3;stroke-linecap:round;animation:rainfall 1.13s linear infinite}
+@keyframes rainfall{from{transform:translate(0,-62px)}to{transform:translate(-116px,600px)}}
+.studio:not(.awake) .studio-lights *,.studio:not(.rainy) .studio-rain path{animation-play-state:paused}
+.studio-thread{position:absolute;left:23.8%;top:14%;width:6.8%;height:42%;pointer-events:none;transform-origin:center top;rotate:calc((var(--p,.5) - .5)*-14deg);filter:drop-shadow(0 2px 3px #090a10)}
+.studio-thread:before{content:'';position:absolute;left:50%;top:0;width:1.2px;height:100%;background:linear-gradient(#fff6,#fff);transform-origin:top;transform:scaleY(.17)}
+.studio-pet{position:absolute;top:17%;width:100%;left:0;filter:drop-shadow(0 4px 8px #0009)}
+.awake .studio-thread{animation:swing-studio 6.3s ease-in-out infinite alternate}
+.awake .studio-thread:before{animation:silk-spool 12s ease-in-out infinite}
+.awake .studio-pet{animation:night-shift 12s ease-in-out infinite}
+@keyframes swing-studio{from{transform:rotate(-5deg)}to{transform:rotate(8deg)}}
+@keyframes silk-spool{0%,100%{transform:scaleY(.17)}23%,41%{transform:scaleY(.93)}59%,76%{transform:scaleY(.57)}}
+@keyframes night-shift{0%,100%{top:17%}23%,41%{top:93%}59%,76%{top:57%}}
+@media(max-width:760px){
+ .fact-track{margin:1.7em 0 1.15em}
+ .studio .facts p{min-height:6.1em}
+ .studio .fact-line h3{font-size:17px}
+ .studio .bio{padding-bottom:28px}
+ .studio .studio-thread{width:8%}
+}
+@media(max-width:370px){.studio .facts p{min-height:7.75em}}
+@media(prefers-reduced-motion:reduce){
+ .studio .facts p{min-height:0}
+ .bio-fact+.bio-fact{margin-top:1.7em}
+ .studio-thread{rotate:0deg}
+}

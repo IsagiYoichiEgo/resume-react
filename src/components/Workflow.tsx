@@ -1,40 +1,30 @@
+import { useRef } from 'react';
+import { useScrollProgress } from '../lib/useScrollProgress';
 import './workflow.css';
 
 const steps = [
-  {title:'Обсудим задачу',text:'Для кого нужен сайт, что на нём должно быть и какие детали важны.'},
-  {title:'Покажу первую версию',text:'Вы увидите структуру и оформление. Обсудим, что нравится и что изменить.'},
-  {title:'Доведём детали',text:'Проверим страницы, кнопки и вид на телефоне. Затем опубликуем сайт.'},
+  {title:'Обсуждаем задачу',text:'Вы рассказываете о клиентах и о том, что хотите изменить. Согласовываем объём работы, сроки и стоимость.'},
+  {title:'Проверяем идею',text:'Присылаю первую версию. Вы пробуете её в браузере и отмечаете, что стоит изменить. Я вношу правки.'},
+  {title:'Запускаем проект',text:'Проверяю ссылки и заявки, тестирую сайт на телефоне. После вашего одобрения публикую его и передаю доступы.'},
 ];
 
-// Small looping scenes that show what happens at each step.
-const scenes = [
-  <svg key="chat" className="step-scene scene-chat" viewBox="0 0 180 104" aria-hidden="true">
-    <rect className="bubble b1" x="8" y="10" width="104" height="26" rx="13" />
-    <rect className="bubble b2" x="64" y="44" width="108" height="26" rx="13" />
-    <g className="typing"><rect x="8" y="78" width="52" height="22" rx="11" /><circle cx="22" cy="89" r="3" /><circle cx="34" cy="89" r="3" /><circle cx="46" cy="89" r="3" /></g>
-    <path className="line l1" d="M22 23h60" /><path className="line l2" d="M78 57h70" />
-  </svg>,
-  <svg key="draft" className="step-scene scene-draft" viewBox="0 0 180 104" aria-hidden="true">
-    <rect className="frame" x="6" y="6" width="168" height="92" rx="9" />
-    <path className="frame" d="M6 22h168" />
-    <circle cx="16" cy="14" r="2.5" /><circle cx="25" cy="14" r="2.5" /><circle cx="34" cy="14" r="2.5" />
-    <rect className="block k1" x="16" y="32" width="70" height="12" rx="3" />
-    <rect className="block k2" x="16" y="50" width="52" height="7" rx="3" />
-    <rect className="block k3" x="16" y="66" width="36" height="14" rx="7" />
-    <rect className="block k4" x="98" y="32" width="66" height="54" rx="6" />
-  </svg>,
-  <svg key="ship" className="step-scene scene-ship" viewBox="0 0 180 104" aria-hidden="true">
-    <rect className="phone" x="20" y="6" width="56" height="92" rx="10" />
-    <path className="tick t1" d="M96 24l6 6 12-12" /><path className="row r1" d="M124 24h44" />
-    <path className="tick t2" d="M96 52l6 6 12-12" /><path className="row r2" d="M124 52h36" />
-    <path className="tick t3" d="M96 80l6 6 12-12" /><path className="row r3" d="M124 80h40" />
-    <circle className="live" cx="48" cy="52" r="9" />
-  </svg>,
+const symbols = [
+  <path d="M29 9C17 9 7 17 7 27c0 6 3 11 9 15l-4 11 15-8c13 1 24-7 24-18 0-10-10-18-22-18ZM17 25h17m-17 7h9m25-16 1-9m3 11 6-5"/>,
+  <path d="M14 12h35q5 0 5 5v28q0 5-5 5H14q-5 0-5-5V17q0-5 5-5ZM9 22h45M16 17h.2m6 0h.2M17 31h20m-20 7h11m10 0 4 4 6-8"/>,
+  <path d="M23 40Q33 9 55 8c2 25-16 35-33 36l-6-6 3-8q-5-1-11 3 3-16 24-12M32 42q1 9-12 14l1-8m-7-6-7 9m8-2-3 5m25-31a4 4 0 1 0 8 0 4 4 0 1 0-8 0Z"/>,
 ];
 
 export function Workflow() {
-  return <section id="process" className="workflow-section container" aria-labelledby="workflow-title">
-    <div className="workflow-heading" data-reveal><h2 id="workflow-title">От задачи<br/>до готового сайта.</h2><p>Понятный процесс, <br/>в котором вы видите результат.</p></div>
-    <ol className="workflow-steps">{steps.map((step,index)=><li key={step.title} data-reveal data-reveal-delay={String(index)}><span className="workflow-number" aria-hidden="true">0{index+1}</span>{scenes[index]}<h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+  const root=useRef<HTMLElement>(null);
+  useScrollProgress(root,'pass');
+  return <section id="process" ref={root} className="workflow-section" aria-labelledby="workflow-title">
+    <div className="container">
+      <h2 id="workflow-title" data-reveal>Как я работаю<em>.</em></h2>
+      <ol className="workflow-steps">{steps.map((step,index)=>
+        <li key={step.title} data-reveal data-reveal-delay={String(index)}>
+          <svg className="workflow-sketch" viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">{symbols[index]}</svg>
+          <h3>{step.title}</h3><p>{step.text}</p>
+        </li>)}</ol>
+    </div>
   </section>;
 }

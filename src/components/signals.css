@@ -1,0 +1,68 @@
+.as-reel .gallery-stage:before{opacity:.32;transform:translate3d(calc((var(--read) - .5)*-9%),calc(var(--drift)*9%),0);transition:background-color 1.1s,transform .82s var(--ease)}
+.as-reel .gallery-stage:after{transform:translateY(calc(-12% * var(--read)));opacity:.77}
+.work-desc[data-name="xyzen"] h3{transform-origin:left;rotate:-2deg;letter-spacing:-.066em;word-spacing:.08em;text-shadow:0 4px 25px #875dd526}
+.work-desc[data-name="xyzen"] h3,.work-desc[data-name="aihuda"] h3{background:linear-gradient(100deg,#fff 6%,#f4efff 45%,color-mix(in srgb,var(--work-color),white 45%) 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.work-desc[data-name="music"] h3,.work-desc[data-name="print"] h3{font:700 clamp(46px,min(5.4vw,8.4svh),110px)/1.12 Oswald,sans-serif;letter-spacing:-.034em;text-transform:uppercase;transform-origin:left;word-spacing:.05em}
+.work-desc[data-name="music"] h3{rotate:-4deg;text-shadow:2px 3px 0 #07080d,3px 5px 0 #f45233}
+.work-desc[data-name="print"] h3{text-shadow:-1.5px 0 #50d9f9,1.5px 1px #f62e74}
+.work-desc[data-name="bookstore"] h3{font:700 clamp(70px,min(7.55vw,11svh),137px)/.94 Georgia,'Times New Roman',serif;letter-spacing:-.065em;color:#ffefda;margin:.23em 0 .34em}
+.work-desc[data-name="ads"] h3{font-size:clamp(30px,min(3.4vw,6.15svh),68px);letter-spacing:-.04em}
+.kind>span{height:3px;border-radius:6px;box-shadow:0 0 15px color-mix(in srgb,var(--work-color),transparent 25%)}
+.signals{position:absolute;z-index:-1;pointer-events:none;width:min(136cqw,172cqh);max-width:none;top:50%;left:50%;translate:-50% -50%;overflow:visible;color:var(--work-color);opacity:.61;animation:signal-in 1.04s var(--ease);transition:transform .86s var(--ease);transform:translate3d(0,calc(var(--drift)*11%),0) rotate(calc((var(--read) - .5)*15deg));mask-image:radial-gradient(ellipse 50% 50% at 51% 50%,#000 54%,#000c 76%,transparent 99%)}
+@keyframes signal-in{from{opacity:0;scale:.76;rotate:-14deg}}
+.record{opacity:.66}
+.levels{opacity:.85;transform:rotate(-9deg);transform-origin:center}
+.levels path{transform-origin:center;animation:spectrum 1.4s infinite alternate ease-in-out}
+.levels path:nth-child(even){animation-duration:.96s}
+@keyframes spectrum{0%{transform:scaleY(.33)}40%{transform:scaleY(1.07)}90%,100%{transform:scaleY(.7)}}
+.print-wave{opacity:.84;animation:overprint 7s ease-in-out alternate infinite;transform-origin:center}
+@keyframes overprint{from{transform:rotate(-13deg) scaleY(.8)}to{transform:rotate(19deg) scaleY(1.28)}}
+.signal-net,.rosette{transform-origin:center;animation:signal-turn 92s linear infinite;opacity:.91}
+@keyframes signal-turn{to{transform:rotate(360deg)}}
+.amps{transform-origin:center;animation:amps 6s ease-in-out alternate infinite;opacity:.67}
+@keyframes amps{from{transform:scaleY(.86) skewX(0)}to{transform:scaleY(1.32) skewX(8deg)}}
+.pages-spread{transform-origin:50% 86%;animation:folio 9s ease-in-out alternate infinite;opacity:.6}
+@keyframes folio{from{transform:rotate(-8deg) scale(.94)}to{transform:rotate(8deg) scale(1.04)}}
+.gallery .artwork{translate:0 calc(var(--drift)*-5%);rotate:calc(var(--drift)*2.5deg);transition:translate .5s var(--ease),rotate .55s var(--ease)}
+.gallery .is-front .notebook{animation:float-book 8s ease-in-out infinite alternate}
+.gallery .is-front .phone{animation:float-phone 5s ease-in-out infinite alternate}
+.gallery .is-front .phone+ .phone{animation-direction:alternate-reverse}
+@keyframes float-book{0%{translate:0 1.1%}100%{translate:0 -1.1%}}
+@keyframes float-phone{0%{translate:0 -2.2%}100%{translate:0 1.7%}}
+.gallery .is-front .device:after{background:linear-gradient(115deg,#ffffff14,transparent 21%,transparent 45%,#ffffff17 53%,transparent 63%,#ffffff12);background-size:255% 100%;animation:screen-reflex 2.4s var(--ease) both}
+@keyframes screen-reflex{from{background-position:120% 50%}to{background-position:0 50%}}
+.as-reel .work-desc h3{animation:ink-name .63s var(--ease) both}
+@keyframes ink-name{from{opacity:.1;clip-path:polygon(-4% -15%,4% -15%,-4% 120%,-4% 120%);translate:-12px 0}to{opacity:1;clip-path:polygon(-4% -15%,122% -15%,112% 120%,-4% 120%);translate:0 0}}
+.works-index{position:relative;display:flex;width:100%;align-items:center;justify-content:space-between;line-height:1.3;color:#9496a8;letter-spacing:-.01em;font-size:clamp(13px,1.1vw,21px);font-weight:500;padding:1.15em 0 0}
+.works-index:before,.works-index:after{content:'';height:1px;background:var(--line);position:absolute;inset:0 0 auto;transform-origin:0 50%}
+.works-index:after{background:var(--work-color);box-shadow:0 0 5px color-mix(in srgb,var(--work-color),transparent 28%);transform:scaleX(calc(.052 + var(--read)*.948));transition:background .4s,transform .2s var(--ease)}
+.works-index span{transition:color .45s}
+.works-index [data-active=true]{color:var(--paper)}
+.works-index [data-active=true]:before{display:inline-block;content:'';width:7px;height:7px;background:var(--work-color);border-radius:50%;box-shadow:0 0 13px var(--work-color);vertical-align:middle;margin-right:8px;animation:case-in .55s var(--ease)}
+.gallery-stage[data-away] .gallery *,.gallery-stage[data-away] .gallery *:after{animation-play-state:paused!important}
+@media(max-width:930px){
+ .works-index{padding:0;height:3px}
+ .works-index span{display:none}
+ .works-index:before,.works-index:after{height:2px;border-radius:99px}
+}
+@media(max-width:760px),(max-aspect-ratio:10/11){
+ .signals{width:min(154cqw,157cqh)}
+ .work-desc[data-name="music"] h3,.work-desc[data-name="print"] h3{font-size:clamp(33px,8.8vw,51px);margin:.29em 0 .39em}
+ .work-desc[data-name="ads"] h3{font-size:clamp(21px,5.45vw,43px);white-space:normal}
+ .work-desc[data-name="bookstore"] h3{font-size:clamp(46px,10vw,68px);margin:.18em 0 .21em}
+ .work-desc[data-name="music"] h3{rotate:-2deg}
+ .work-desc[data-name="xyzen"] h3{rotate:-1.4deg}
+}
+@media(max-height:750px) and (max-width:760px){
+ .work-desc[data-name="music"] h3,.work-desc[data-name="print"] h3{font-size:30px}
+ .work-desc[data-name="bookstore"] h3{font-size:38px}
+ .work-desc[data-name="ads"] h3{font-size:20px}
+}
+
+@media(min-width:931px){
+ .works-index span{position:relative;padding-inline-start:15px}
+ .works-index span[data-active=true]:before{position:absolute;top:calc(50% - 3.5px);left:0}
+}
+@media (prefers-contrast:more),(forced-colors:active){
+ .work-desc[data-name] h3{background:none;color:var(--paper);text-shadow:none}
+}
